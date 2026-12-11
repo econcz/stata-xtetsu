@@ -1,5 +1,5 @@
-* CERTIFICATION FILE for xtetsu 1.0.0
-* (reference values computed with panelauto() of rpanelauto 1.2.0 and
+* CERTIFICATION FILE for xtetsu 1.0.2
+* (reference values computed with panelauto() of rpanelauto 1.1.0 and
 *  forecast::ets() of forecast 9.0.2; relative tolerance 1e-4)
 version 16.0
 clear all
