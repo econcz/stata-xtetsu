@@ -1,6 +1,6 @@
-* CERTIFICATION FILE for xtetsu 1.0.2
+* CERTIFICATION FILE for xtetsu 1.0.3
 * (reference values computed with panelauto() of rpanelauto 1.1.0 and
-*  forecast::ets() of forecast 9.0.2; relative tolerance 1e-4)
+*  forecast::ets() of forecast 9.1.0; relative tolerance 1e-4)
 version 16.0
 clear all
 set more off
@@ -73,4 +73,16 @@ assert reldif(F[6,4], 33.101189) < 1e-4
 assert reldif(F[6,5], -51.823624) < 1e-4
 assert reldif(F[6,6], 118.026003) < 1e-4
 
+* gaps(warn): the forecasts follow the last observation (1954), and backcasts
+* have no time
+webuse grunfeld, clear
+drop if company == 1 & inlist(year, 1940, 1945, 1946)
+quietly xtetsu invest if company <= 2, forecast(2)
+matrix F = r(forecasts)
+assert F[1,3] == 1955 & F[2,3] == 1956 & F[3,3] == 1955 & F[4,3] == 1956
+quietly xtetsu invest if company <= 2, forecast(2) reverse
+matrix F = r(forecasts)
+assert missing(F[1,3]) & missing(F[2,3]) & missing(F[3,3])
+
 di as res _n "xtetsu: all certification checks passed"
+* an extra line to even the total number

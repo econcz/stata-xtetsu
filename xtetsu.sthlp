@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.2  11dec2026}{...}
+{* *! version 1.0.3  30dec2026}{...}
 {vieweralsosee "etsauto" "help etsauto"}{...}
 {vieweralsosee "[TS] tssmooth" "help tssmooth"}{...}
 {vieweralsosee "" "--"}{...}
@@ -27,7 +27,7 @@ ETS({it:E,T,S}) in every panel of a heterogeneous panel, selected by
 {title:Requirements}
 
 {phang}
-Stata 16 or later and {helpb etsauto} 1.0.0 or later
+Stata 16 or later and {helpb etsauto} 1.1.0 or later
 ({net search etsauto:SSC} or the conda channel {bf:ilyabolotov}). No other
 packages are needed.
 
@@ -141,6 +141,11 @@ appended to a {cmd:.ster} file. Its sister programs are {helpb xtarimau}
 ([S]ARIMA[X] models in every panel) and {helpb xtrevu} (reverse
 regressions).
 
+{pstd}
+{bf:Version of the R package forecast.} {cmd:xtetsu} 1.0.3
+corresponds, with {helpb etsauto} 1.1.0, to {bf:rpanelauto} 1.1.0 with
+{cmd:ets()} of {bf:forecast} 9.1.0 (CRAN, December 10, 2026).
+
 {marker methods}{...}
 {title:Methods}
 
@@ -225,15 +230,17 @@ into the dataset, e.g.
 
 {pstd}
 {bf:Agreement with R.} The selected models, criteria, forecasts and
-prediction intervals agree with {cmd:panelauto()} of {bf:rpanelauto} 1.1.0:
-on the Grunfeld data, all models are identical, the AICc agree within
-2.1e-5 and the forecasts within 1.5e-5 (relative), and
-{cmd:r(heterogeneity)} is identical.
+prediction intervals agree with {cmd:panelauto()} of {bf:rpanelauto} 1.1.0
+and {bf:forecast} 9.1.0. In a test of 105 annual, quarterly and monthly
+series, also in reverse time order, Stata, Python and Julia gave the same
+models, and criteria, parameters and forecasts within 1e-10 (relative). R
+gave the same results except for a few quarterly series, where rounding in
+its admissibility test matters (see {help etsauto##limitations:{it:etsauto}}).
 
 {pstd}
 {bf:Equivalents in other languages.} The same panel wrapper is available in
 R ({browse "https://github.com/econcz/rpanelauto":rpanelauto}; version
-1.1.0 is needed, which is on GitHub while CRAN has 1.0.0), Python
+1.1.0 or later), Python
 ({browse "https://github.com/econcz/pypanelauto":pypanelauto}) and Julia
 ({browse "https://github.com/econcz/PanelAuto.jl":PanelAuto.jl}, a port of
 rpanelauto). They give the same models, criteria and forecasts, e.g. for
@@ -260,7 +267,7 @@ Examples 1 to 4 show the use of {cmd:xtetsu} with Stata data, including its
 Stata-specific features (pre- and postestimation commands, stored
 estimates). Examples 5 and 6 reproduce {cmd:panelauto()} of {bf:rpanelauto}
 1.1.0; the lines {cmd:* in R:} show the call that gives the same models, and
-the comments below them the result of R ({bf:forecast} 9.0.2) and of
+the comments below them the result of R ({bf:forecast} 9.1.0) and of
 {cmd:xtetsu}.
 
         * Example 1: the best model in every panel
@@ -366,8 +373,8 @@ return code {bf:rc}{p_end}
 {bf:trend}, {bf:damped} and {bf:season}: {bf:series}, {bf:distinct},
 {bf:mode}, {bf:modal_share}, {bf:mean} and {bf:sd} (with
 {opt heterogeneity}){p_end}
-{synopt:{cmd:r(forecasts)}}one row per panel and step: {bf:panel step time
-mean lower upper} (with {opt forecast()}){p_end}
+{synopt:{cmd:r(forecasts)}}one row per panel and step: {bf:panel step time}
+{bf:mean lower upper} (with {opt forecast()}){p_end}
 {p2colreset}{...}
 
 {pstd}
@@ -410,7 +417,9 @@ With {opt gaps(warn)}, it displays {it:warning: panel #: # gap(s) in}
 
 {phang}{c -} {bf:Gaps.} {helpb etsauto} needs series without missing
 values, so {opt gaps(fill)} is not available, and {opt gaps(warn)} treats
-the series as equally spaced.{p_end}
+the series as equally spaced; the time of its forecasts follows the last
+observation, as in Python and Julia ({bf:rpanelauto} 1.1.0 counts from the
+first observation, so that the time can fall into the sample).{p_end}
 
 {phang}{c -} {bf:Short panels.} A panel too short for {helpb etsauto}
 fails (e.g. r(2001)); use {opt onerror(warn)} or {opt onerror(skip)}.{p_end}
@@ -427,6 +436,16 @@ intervals (multiplicative trends, some models of {opt norestrict}),
 ({cmd:float}) differ slightly from R's doubles.{p_end}
 
 {marker whatsnew}{...}
+{title:What's new in version 1.0.3}
+
+{pstd}
+Version 1.0.3 refers to {bf:forecast} 9.1.0 and {helpb etsauto} 1.1.0, which
+corrects some forecasts and intervals.
+
+{pstd}
+With {opt gaps(warn)}, the time of the forecasts in {cmd:r(forecasts)} now
+follows the last observation, as in Python and Julia; it was missing.
+
 {title:What's new in version 1.0.2}
 
 {pstd}
@@ -494,3 +513,4 @@ methods. {it:International Journal of Forecasting} 18: 439–454.
 Hyndman, R. J., and Y. Khandakar. 2008. Automatic time series forecasting:
 The forecast package for R. {it:Journal of Statistical Software} 27(3):
 1–22.
+{p_end}

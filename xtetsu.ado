@@ -1,4 +1,4 @@
-*! version 1.0.2  11dec2026  I I Bolotov
+*! version 1.0.3  30dec2026  I I Bolotov
 program define xtetsu, rclass
 	version 16.0
 	/*
@@ -7,17 +7,17 @@ program define xtetsu, rclass
 		of xtarimau. The user can run a command or program before and after
 		each estimation, generating new variables, and export the estimates to
 		a .ster file. It corresponds to panelauto() of the R package
-		rpanelauto 1.1.0 with estimate = forecast::ets.
+		rpanelauto 1.1.0 with estimate = forecast::ets (forecast 9.1.0).
 
 		Author: Ilya Bolotov, MBA, Ph.D.
-		Date: 11 December 2026
+		Date: 30 December 2026
 	*/
 	tempname panelval models hetero fcast row F
 	tempfile tmpf
 	// check for etsauto
 	cap which etsauto
 	if _rc {
-		di as err "etsauto not found; install etsauto 1.0.0 or later"
+		di as err "etsauto not found; install etsauto 1.1.0 or later"
 		exit 499
 	}
 	// replay last result
@@ -112,6 +112,7 @@ program define xtetsu, rclass
 			loc ngaps = r(N_gaps)
 		}
 		loc tvar `timevar'
+		loc shift 0
 		if `ngaps' & "`gaps'" == "stop" {
 			di as err "panel `pval': `ngaps' gap(s) in `timevar'"
 			exit 459
@@ -125,6 +126,8 @@ program define xtetsu, rclass
 				gen double `pos' = `timevar'[1] + (_n - 1) * `delta'
 				format `pos' `tfmt'
 				tsset `pos', delta(`delta')
+				/* the forecasts follow the last observation                  */
+				loc shift = `timevar'[_N] - `pos'[_N]
 			}
 			loc tvar `pos'
 		}
@@ -136,6 +139,7 @@ program define xtetsu, rclass
 				tsset `rtime', delta(`delta')
 			}
 			loc tvar `rtime'
+			loc shift .							 // backcasts have no time
 		}
 		/* run preestimation command/program (= multiple commands)            */
 		if trim(`"`preestimation'"') != "" {
@@ -167,10 +171,9 @@ program define xtetsu, rclass
 			cap confirm matrix e(forecasts)
 			if ! _rc & `forecast' {
 				mat `F' = J(rowsof(e(forecasts)), 1, `pval'), e(forecasts)
-				if "`reverse'`=cond("`tvar'" == "`pos'", "w", "")'" != "" {
-					forv k = 1/`=rowsof(`F')' {
-						mat `F'[`k', 3] = .
-					}
+				/* the time follows the last observation (gaps) or is missing */
+				forv k = 1/`=rowsof(`F')' {
+					mat `F'[`k', 3] = `F'[`k', 3] + `shift'
 				}
 				mat `fcast' = nullmat(`fcast') \ `F'
 			}
@@ -220,15 +223,16 @@ program define xtetsu, rclass
 	if `hasm' {
 		mat rownames `models' = `rnames'
 		loc icname = cond("`ic'" == "aicc", "AICc", strupper("`ic'"))
-		mat colnames `models' = error trend damped season m alpha beta gamma	///
-								phi `icname' llf aic aicc bic sigma2 N k rc
+		mat colnames `models' = error trend damped season m alpha beta		///
+								gamma phi `icname' llf aic aicc bic			///
+								sigma2 N k rc
 		mata: _xtetsu_hetero("`models'", "`hetero'")
 		_xtetsu_print `models'
 	}
 	if `hasf' {
 		mat colnames `fcast' = panel step time mean lower upper
-		mata: st_matrixrowstripe("`fcast'", (J(rows(st_matrix("`fcast'")), 1,	///
-			""), "r" :+ strofreal(1::rows(st_matrix("`fcast'")))))
+		mata: st_matrixrowstripe("`fcast'", (J(rows(st_matrix("`fcast'")),	///
+			1, ""), "r" :+ strofreal(1::rows(st_matrix("`fcast'")))))
 	}
 	if "`heterogeneity'" != "" & `hasm' {
 		di as res _n "Dispersion of the components across the panels:"
