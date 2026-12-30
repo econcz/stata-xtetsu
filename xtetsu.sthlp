@@ -65,8 +65,8 @@ The second form replays the results of the last {cmd:xtetsu}.
         {cmd:r(models)}, {bf:skip} leaves the panel out.{p_end}
 {synopt :{opt gap:s(string)}}Gaps in the time variable of a panel:
         {bf:warn} (the default) displays a warning and treats the series as
-        equally spaced, {bf:stop} stops; {bf:fill} is not available, as
-        {helpb etsauto} needs a series without missing values.{p_end}
+        equally spaced, {bf:stop} stops, {bf:fill} fills the gaps with
+        missing values ({helpb tsfill}).{p_end}
 {synopt :{opt rev:erse}}Estimate every series in reverse time order, so
         that the forecasts are backcasts (see {helpb xtrevu}).{p_end}
 
@@ -314,9 +314,16 @@ the comments below them the result of R ({bf:forecast} 9.1.0) and of
         {cmd:. xtetsu calories}
         {cmd:. capture noisily xtetsu calories, gaps(stop)}
 
-        * a panel with 3 observations fails (r(2001))
+        * filled gaps
+        {cmd:. xtetsu calories, gaps(fill)}
+
+        * a panel with 3 observations has a model without criteria, as in R
         {cmd:. sysuse xtline1, clear}
         {cmd:. drop if person == 2 & day > day[1] + 2}
+        {cmd:. xtetsu calories}
+
+        * a panel without observations fails (r(2000))
+        {cmd:. replace calories = . if person == 2}
         {cmd:. capture noisily xtetsu calories}
         {cmd:. xtetsu calories, onerror(warn)}
         {cmd:. xtetsu calories, onerror(skip)}
@@ -388,18 +395,18 @@ position of the panel) or appended to the file of {opt export()}.
 {cmd:xtetsu} stops with an error message in the following cases:
 
 {phang2}{c -} {it:etsauto not found} (r(499)): install {helpb etsauto}
-1.0.0 or later;{p_end}
+1.1.0 or later;{p_end}
 {phang2}{c -} {it:command requires panel data} (r(459)): {helpb xtset} the
 data with a panel variable;{p_end}
-{phang2}{c -} {it:gaps() must be warn or stop} (r(198)): {opt gaps(fill)}
-is not available;{p_end}
+{phang2}{c -} {it:gaps() must be fill, warn or stop} (r(198)): correct the
+option;{p_end}
 {phang2}{c -} {it:onerror() must be stop, warn or skip} and
 {it:forecast() must be a positive integer} (r(198)): correct the
 option;{p_end}
 {phang2}{c -} {it:operation will exceed system limit} (r(1000)): more than
 300 panels; add {opt export()};{p_end}
 {phang2}{c -} {it:panel} {it:#}{it:: # gap(s) in} {it:timevar} (r(459)):
-with {opt gaps(stop)}; use {opt gaps(warn)};{p_end}
+with {opt gaps(stop)}; use {opt gaps(warn)} or {opt gaps(fill)};{p_end}
 {phang2}{c -} {it:panel} {it:#}{it:: etsauto failed} (the error of
 {helpb etsauto}): with {opt onerror(stop)}; see the message of
 {helpb etsauto} (e.g. too few observations), or use {opt onerror(warn)} or
@@ -415,14 +422,19 @@ With {opt gaps(warn)}, it displays {it:warning: panel #: # gap(s) in}
 {marker limitations}{...}
 {title:Limitations}
 
-{phang}{c -} {bf:Gaps.} {helpb etsauto} needs series without missing
-values, so {opt gaps(fill)} is not available, and {opt gaps(warn)} treats
-the series as equally spaced; the time of its forecasts follows the last
-observation, as in Python and Julia ({bf:rpanelauto} 1.1.0 counts from the
-first observation, so that the time can fall into the sample).{p_end}
+{phang}{c -} {bf:Gaps.} With {opt gaps(fill)}, the missing values are
+filtered over, as in R. {opt gaps(warn)} treats the series as equally spaced;
+the time of its forecasts follows the last observation, as in Python and
+Julia ({bf:rpanelauto} 1.1.0 counts from the first observation, so that the
+time can fall into the sample).{p_end}
 
-{phang}{c -} {bf:Short panels.} A panel too short for {helpb etsauto}
-fails (e.g. r(2001)); use {opt onerror(warn)} or {opt onerror(skip)}.{p_end}
+{phang}{c -} {bf:Missing values.} Missing values at the start and the end of
+a panel are left out, unless the option {opt missing} of {helpb etsauto} is
+specified: R keeps them.{p_end}
+
+{phang}{c -} {bf:Short panels.} A very short panel gets the model of
+{cmd:HoltWinters()}, as in R, without a likelihood: its criteria are missing
+in {cmd:r(models)}.{p_end}
 
 {phang}{c -} {bf:Number of panels.} Stata keeps at most 300 stored
 estimates; with more panels, {opt export()} is required.{p_end}
@@ -445,6 +457,8 @@ corrects some forecasts and intervals.
 {pstd}
 With {opt gaps(warn)}, the time of the forecasts in {cmd:r(forecasts)} now
 follows the last observation, as in Python and Julia; it was missing.
+{opt gaps(fill)} is available, and constant, incomplete and very short panels
+get the models of R (see {helpb etsauto}).
 
 {title:What's new in version 1.0.2}
 
@@ -512,5 +526,5 @@ methods. {it:International Journal of Forecasting} 18: 439–454.
 {phang}
 Hyndman, R. J., and Y. Khandakar. 2008. Automatic time series forecasting:
 The forecast package for R. {it:Journal of Statistical Software} 27(3):
-1–22.
+1–22.{p_end}
 {p_end}

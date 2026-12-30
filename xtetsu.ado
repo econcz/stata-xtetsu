@@ -58,9 +58,8 @@ program define xtetsu, rclass
 		di as err "onerror() must be stop, warn or skip"
 		exit 198
 	}
-	if ! inlist(`"`gaps'"', "warn", "stop") {
-		di as err "gaps() must be warn or stop (etsauto needs a series"		///
-				  " without gaps)"
+	if ! inlist(`"`gaps'"', "fill", "warn", "stop") {
+		di as err "gaps() must be fill, warn or stop"
 		exit 198
 	}
 	if `forecast' < 0 {
@@ -130,6 +129,11 @@ program define xtetsu, rclass
 				loc shift = `timevar'[_N] - `pos'[_N]
 			}
 			loc tvar `pos'
+		}
+		if `ngaps' & "`gaps'" == "fill" {
+			/* missing values in the missing periods; etsauto filters over    */
+			/* them, as ets() in R                                            */
+			qui tsfill
 		}
 		if "`reverse'" != "" {
 			/* estimate in reverse time order: forecasts are backcasts        */
@@ -205,6 +209,7 @@ program define xtetsu, rclass
 		}
 		if "`newv'" != "" {
 			qui keep `panelvar' `timevar' `newv'
+			qui drop if missing(`panelvar')			 // periods of tsfill
 			qui save `tmpf', replace
 		}
 		restore
@@ -295,4 +300,3 @@ void _xtetsu_hetero(string scalar models, string scalar out)
 	                          "mean", "sd")'))
 }
 end
-* an extra line to even the total number
