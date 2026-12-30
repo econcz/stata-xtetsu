@@ -1,4 +1,4 @@
-*! version 1.0.3  30dec2026  I I Bolotov
+*! version 1.0.4  30dec2026  I I Bolotov
 program define xtetsu, rclass
 	version 16.0
 	/*

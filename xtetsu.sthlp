@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.3  30dec2026}{...}
+{* *! version 1.0.4  30dec2026}{...}
 {vieweralsosee "etsauto" "help etsauto"}{...}
 {vieweralsosee "[TS] tssmooth" "help tssmooth"}{...}
 {vieweralsosee "" "--"}{...}
@@ -142,7 +142,7 @@ appended to a {cmd:.ster} file. Its sister programs are {helpb xtarimau}
 regressions).
 
 {pstd}
-{bf:Version of the R package forecast.} {cmd:xtetsu} 1.0.3
+{bf:Version of the R package forecast.} {cmd:xtetsu} 1.0.4
 corresponds, with {helpb etsauto} 1.1.0, to {bf:rpanelauto} 1.1.0 with
 {cmd:ets()} of {bf:forecast} 9.1.0 (CRAN, December 10, 2026).
 
@@ -448,10 +448,10 @@ intervals (multiplicative trends, some models of {opt norestrict}),
 ({cmd:float}) differ slightly from R's doubles.{p_end}
 
 {marker whatsnew}{...}
-{title:What's new in version 1.0.3}
+{title:What's new in version 1.0.4}
 
 {pstd}
-Version 1.0.3 refers to {bf:forecast} 9.1.0 and {helpb etsauto} 1.1.0, which
+Version 1.0.4 refers to {bf:forecast} 9.1.0 and {helpb etsauto} 1.1.0, which
 corrects some forecasts and intervals.
 
 {pstd}
