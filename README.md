@@ -83,11 +83,11 @@ See [**Postestimation**](#postestimation) for features available after estimatio
 
 `xtetsu` selects the best exponential smoothing state space model ETS(*E,T,S*) of Hyndman et al. (2002, 2008) in every panel of a panel dataset. Each series is a separate time series: `xtetsu` runs [`etsauto`](https://github.com/econcz/stata-etsauto) in each panel, collects the best models in one table, forecasts them and describes how much the selected components differ across the panels. The panels are heterogeneous: nothing is pooled.
 
-[`etsauto`](https://github.com/econcz/stata-etsauto) is a port of `ets()` of the R package **forecast**, so `xtetsu` corresponds to `panelauto()` of the R package **rpanelauto** 1.1.0 with `estimate = forecast::ets`.
+[`etsauto`](https://github.com/econcz/stata-etsauto) is a port of `ets()` of the R package **forecast**, so `xtetsu` corresponds to `panelauto()` of the R package **rpanelauto** with `estimate = forecast::ets`.
 
 `xtetsu` is an estimation command: the estimates of every panel are stored as **ets\_**<i>#</i> (*#* being the position of the panel) or appended to a `.ster` file. Its sister programs are [`xtarimau`](https://github.com/econcz/stata-xtarimau) (\[S\]ARIMA\[X\] models in every panel) and [`xtrevu`](https://github.com/econcz/stata-xtrevu) (reverse regressions).
 
-**Version of the R package forecast.** `xtetsu` 1.0.4 corresponds, with [`etsauto`](https://github.com/econcz/stata-etsauto) 1.1.0, to **rpanelauto** 1.1.0 with `ets()` of **forecast** 9.1.0 (CRAN, December 10, 2026).
+**Version of the R package forecast.** `xtetsu` 1.0.4 corresponds, with [`etsauto`](https://github.com/econcz/stata-etsauto) 1.1.0, to **rpanelauto** with `ets()` of **forecast** 9.1.0 (CRAN, December 10, 2026).
 
 ## Methods
 
@@ -107,7 +107,7 @@ A failure of [`etsauto`](https://github.com/econcz/stata-etsauto) in a panel is 
 
 **Heterogeneity.** The selected components are discrete, so their dispersion across the panels is described without a test: for each component, the number of series, of distinct values, the most frequent value (the smallest if several), its share, the mean and the standard deviation.
 
-**Comparison with R.** `xtetsu` corresponds to `panelauto()` of **rpanelauto** 1.1.0:
+**Comparison with R.** `xtetsu` corresponds to `panelauto()` of **rpanelauto**:
 
 | *xtetsu* | *R's rpanelauto* |
 |:---|:---|
@@ -127,9 +127,9 @@ The estimates of each panel are those of [`etsauto`](https://github.com/econcz/s
 
 ## Remarks
 
-**Agreement with R.** The selected models, criteria, forecasts and prediction intervals agree with `panelauto()` of **rpanelauto** 1.1.0 and **forecast** 9.1.0. In a test of 105 annual, quarterly and monthly series, also in reverse time order, Stata, Python and Julia gave the same models, and criteria, parameters and forecasts within 1e-10 (relative). R gave the same results except for a few quarterly series, where rounding in its admissibility test matters (see [*etsauto*](https://github.com/econcz/stata-etsauto)).
+**Agreement with R.** The selected models, criteria, forecasts and prediction intervals agree with `panelauto()` of **rpanelauto** and **forecast** 9.1.0. In a test of 105 annual, quarterly and monthly series, also in reverse time order, Stata, Python and Julia gave the same models, and criteria, parameters and forecasts within 1e-10 (relative). R gave the same results except for a few quarterly series, where rounding in its admissibility test matters (see [*etsauto*](https://github.com/econcz/stata-etsauto)).
 
-**Equivalents in other languages.** The same panel wrapper is available in R ([rpanelauto](https://github.com/econcz/rpanelauto); version 1.1.0 or later), Python ([pypanelauto](https://github.com/econcz/pypanelauto)) and Julia ([PanelAuto.jl](https://github.com/econcz/PanelAuto.jl), a port of rpanelauto). They give the same models, criteria and forecasts, e.g. for Example 6:
+**Equivalents in other languages.** The same panel wrapper is available in R ([rpanelauto](https://github.com/econcz/rpanelauto)), Python ([pypanelauto](https://github.com/econcz/pypanelauto)) and Julia ([PanelAuto.jl](https://github.com/econcz/PanelAuto.jl), a port of rpanelauto). They give the same models, criteria and forecasts, e.g. for Example 6:
 
 > R: `r <- panelauto(d, "invest", c("company", "year"), estimate = forecast::ets); as.data.frame(r); panelauto_forecast(r, h = 2)`<br>Python: `r = pa.panelauto(d, ["invest"], ["company", "year"], estimate=pa.ets); pa.as_data_frame(r); pa.panelauto_forecast(r, h=2)`<br>Julia: `r = panelauto(d, ["invest"], ["company", "year"]; estimate=ets); PanelAuto.as_data_frame(r); panelauto_forecast(r, 2)`
 
@@ -137,7 +137,7 @@ Their READMEs contain similar examples with their output.
 
 ## Examples
 
-Examples 1 to 4 show the use of `xtetsu` with Stata data, including its Stata-specific features (pre- and postestimation commands, stored estimates). Examples 5 and 6 reproduce `panelauto()` of **rpanelauto** 1.1.0; the lines `* in R:` show the call that gives the same models, and the comments below them the result of R (**forecast** 9.1.0) and of `xtetsu`.
+Examples 1 to 4 show the use of `xtetsu` with Stata data, including its Stata-specific features (pre- and postestimation commands, stored estimates). Examples 5 and 6 reproduce `panelauto()` of **rpanelauto**; the lines `* in R:` show the call that gives the same models, and the comments below them the result of R (**forecast** 9.1.0) and of `xtetsu`.
 
 ```stata
 * Example 1: the best model in every panel
@@ -276,7 +276,7 @@ With <code>onerror(<i>warn</i>)</code>, `xtetsu` displays *warning: panel #: ets
 
 ## Limitations
 
-- **Gaps.** With <code>gaps(<i>fill</i>)</code>, the missing values are filtered over, as in R. <code>gaps(<i>warn</i>)</code> treats the series as equally spaced; the time of its forecasts follows the last observation, as in Python and Julia (**rpanelauto** 1.1.0 counts from the first observation, so that the time can fall into the sample).
+- **Gaps.** With <code>gaps(<i>fill</i>)</code>, the missing values are filtered over, as in R. <code>gaps(<i>warn</i>)</code> treats the series as equally spaced; the time of its forecasts follows the last observation, as in Python and Julia (**rpanelauto** before 1.1.2 counts from the first observation, so that the time can fall into the sample).
 - **Missing values.** Missing values at the start and the end of a panel are left out, unless the option `missing` of [`etsauto`](https://github.com/econcz/stata-etsauto) is specified: R keeps them.
 - **Short panels.** A very short panel gets the model of `HoltWinters()`, as in R, without a likelihood: its criteria are missing in `r(models)`.
 - **Number of panels.** Stata keeps at most 300 stored estimates; with more panels, `export()` is required.
@@ -291,11 +291,11 @@ With <code>gaps(<i>warn</i>)</code>, the time of the forecasts in `r(forecasts)`
 
 ## What's new in version 1.0.2
 
-Version 1.0.2 changes the documentation only: the citation below points to the entry of `xtetsu` in RePEc, and the R package **rpanelauto** is referred to by its current version, 1.1.0. The results are those of version 1.0.0.
+Version 1.0.2 changes the documentation only: the citation below points to the entry of `xtetsu` in RePEc, and the R package **rpanelauto** is referred to by its released version. The results are those of version 1.0.0.
 
 ## What's new in version 1.0.0
 
-Version 1.0.0 is the first release. `xtetsu` runs [`etsauto`](https://github.com/econcz/stata-etsauto) in every panel and corresponds to `panelauto()` of the R package **rpanelauto** 1.1.0 with `estimate = forecast::ets` (and to the Python package **pypanelauto** and the Julia package **PanelAuto.jl**):
+Version 1.0.0 is the first release. `xtetsu` runs [`etsauto`](https://github.com/econcz/stata-etsauto) in every panel and corresponds to `panelauto()` of the R package **rpanelauto** with `estimate = forecast::ets` (and to the Python package **pypanelauto** and the Julia package **PanelAuto.jl**):
 
 - the same models, criteria, forecasts and prediction intervals in every panel;
 - `r(models)`, `r(heterogeneity)` (with the rows of R, e.g. **error_type**) and `r(forecasts)`;

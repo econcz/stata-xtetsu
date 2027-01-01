@@ -7,7 +7,7 @@ program define xtetsu, rclass
 		of xtarimau. The user can run a command or program before and after
 		each estimation, generating new variables, and export the estimates to
 		a .ster file. It corresponds to panelauto() of the R package
-		rpanelauto 1.1.0 with estimate = forecast::ets (forecast 9.1.0).
+		rpanelauto with estimate = forecast::ets (forecast 9.1.0).
 
 		Author: Ilya Bolotov, MBA, Ph.D.
 		Date: 30 December 2026

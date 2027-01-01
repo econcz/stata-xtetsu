@@ -132,7 +132,7 @@ the panels. The panels are heterogeneous: nothing is pooled.
 {pstd}
 {helpb etsauto} is a port of {cmd:ets()} of the R package {bf:forecast}, so
 {cmd:xtetsu} corresponds to {cmd:panelauto()} of the R package
-{bf:rpanelauto} 1.1.0 with {cmd:estimate = forecast::ets}.
+{bf:rpanelauto} with {cmd:estimate = forecast::ets}.
 
 {pstd}
 {cmd:xtetsu} is an estimation command: the estimates of every panel are
@@ -143,7 +143,7 @@ regressions).
 
 {pstd}
 {bf:Version of the R package forecast.} {cmd:xtetsu} 1.0.4
-corresponds, with {helpb etsauto} 1.1.0, to {bf:rpanelauto} 1.1.0 with
+corresponds, with {helpb etsauto} 1.1.0, to {bf:rpanelauto} with
 {cmd:ets()} of {bf:forecast} 9.1.0 (CRAN, December 10, 2026).
 
 {marker methods}{...}
@@ -191,7 +191,7 @@ deviation.
 
 {pstd}
 {bf:Comparison with R.} {cmd:xtetsu} corresponds to {cmd:panelauto()} of
-{bf:rpanelauto} 1.1.0:
+{bf:rpanelauto}:
 
 {p2colset 9 32 34 2}{...}
 {p2col:{it:xtetsu}}{it:R's rpanelauto}{p_end}
@@ -230,7 +230,7 @@ into the dataset, e.g.
 
 {pstd}
 {bf:Agreement with R.} The selected models, criteria, forecasts and
-prediction intervals agree with {cmd:panelauto()} of {bf:rpanelauto} 1.1.0
+prediction intervals agree with {cmd:panelauto()} of {bf:rpanelauto}
 and {bf:forecast} 9.1.0. In a test of 105 annual, quarterly and monthly
 series, also in reverse time order, Stata, Python and Julia gave the same
 models, and criteria, parameters and forecasts within 1e-10 (relative). R
@@ -239,8 +239,8 @@ its admissibility test matters (see {help etsauto##limitations:{it:etsauto}}).
 
 {pstd}
 {bf:Equivalents in other languages.} The same panel wrapper is available in
-R ({browse "https://github.com/econcz/rpanelauto":rpanelauto}; version
-1.1.0 or later), Python
+R ({browse "https://github.com/econcz/rpanelauto":rpanelauto}),
+Python
 ({browse "https://github.com/econcz/pypanelauto":pypanelauto}) and Julia
 ({browse "https://github.com/econcz/PanelAuto.jl":PanelAuto.jl}, a port of
 rpanelauto). They give the same models, criteria and forecasts, e.g. for
@@ -265,8 +265,8 @@ Their READMEs contain similar examples with their output.
 {pstd}
 Examples 1 to 4 show the use of {cmd:xtetsu} with Stata data, including its
 Stata-specific features (pre- and postestimation commands, stored
-estimates). Examples 5 and 6 reproduce {cmd:panelauto()} of {bf:rpanelauto}
-1.1.0; the lines {cmd:* in R:} show the call that gives the same models, and
+estimates). Examples 5 and 6 reproduce {cmd:panelauto()} of {bf:rpanelauto};
+the lines {cmd:* in R:} show the call that gives the same models, and
 the comments below them the result of R ({bf:forecast} 9.1.0) and of
 {cmd:xtetsu}.
 
@@ -425,8 +425,8 @@ With {opt gaps(warn)}, it displays {it:warning: panel #: # gap(s) in}
 {phang}{c -} {bf:Gaps.} With {opt gaps(fill)}, the missing values are
 filtered over, as in R. {opt gaps(warn)} treats the series as equally spaced;
 the time of its forecasts follows the last observation, as in Python and
-Julia ({bf:rpanelauto} 1.1.0 counts from the first observation, so that the
-time can fall into the sample).{p_end}
+Julia ({bf:rpanelauto} before 1.1.2 counts from the first observation, so that
+the time can fall into the sample).{p_end}
 
 {phang}{c -} {bf:Missing values.} Missing values at the start and the end of
 a panel are left out, unless the option {opt missing} of {helpb etsauto} is
@@ -465,7 +465,7 @@ get the models of R (see {helpb etsauto}).
 {pstd}
 Version 1.0.2 changes the documentation only: the citation below points to
 the entry of {cmd:xtetsu} in RePEc, and the R package {bf:rpanelauto} is
-referred to by its current version, 1.1.0. The results are those of
+referred to by its released version. The results are those of
 version 1.0.0.
 
 {title:What's new in version 1.0.0}
@@ -473,7 +473,7 @@ version 1.0.0.
 {pstd}
 Version 1.0.0 is the first release. {cmd:xtetsu} runs {helpb etsauto} in
 every panel and corresponds to {cmd:panelauto()} of the R package
-{bf:rpanelauto} 1.1.0 with {cmd:estimate = forecast::ets} (and to the Python
+{bf:rpanelauto} with {cmd:estimate = forecast::ets} (and to the Python
 package {bf:pypanelauto} and the Julia package {bf:PanelAuto.jl}):
 
 {p 8 10 2}
